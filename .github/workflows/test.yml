@@ -105,9 +105,11 @@ jobs:
         run: |
           $him = "$env:LOCALAPPDATA\Programs\Maximus"; $icon = "$([Environment]::GetFolderPath('Desktop'))\Maximus.lnk"
           "icon on the desktop before: $(Test-Path $icon)"
-          Start-Process "$him\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
+          $p = Start-Process "$him\unins000.exe" "/SILENT /NORESTART" -PassThru  # what winget uses, so nothing may ask for a click
+          if (-not $p.WaitForExit(120000)) { "It waits for something"; exit 1 }
           Start-Sleep 5
           $left = @(Get-ChildItem $him -Force -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name)
           "left in his folder: $left"; "icon left: $(Test-Path $icon)"
           "start menu left: $(Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Maximus.lnk")"
+          if ($left -notcontains 'data') { "His chats and settings should stay"; exit 1 }
           if (($left | Where-Object { $_ -ne 'data' }) -or (Test-Path $icon) -or (Get-Process pythonw -ErrorAction SilentlyContinue)) { exit 1 }

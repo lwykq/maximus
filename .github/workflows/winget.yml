@@ -7,7 +7,7 @@ permissions:
 jobs:
   winget:
     runs-on: windows-2025
-    timeout-minutes: 15
+    timeout-minutes: 6
     defaults:
       run:
         shell: pwsh
@@ -25,6 +25,9 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
       - name: Install
         run: |
+          # From Microsoft's list the setup counts as checked. From a file it doesn't, and Windows would ask "open this file?" with nobody here to click.
+          $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Policies\Associations"
+          New-Item $key -Force | Out-Null; Set-ItemProperty $key LowRiskFileTypes ".exe"
           winget install --manifest installer/winget --silent --disable-interactivity --accept-package-agreements --accept-source-agreements
           if ($LASTEXITCODE) { exit 1 }
           Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" | Where-Object DisplayName -eq Maximus | Format-List PSChildName, DisplayName, DisplayVersion, Publisher
