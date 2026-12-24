@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
 PackageIdentifier: lwykq.Maximus
-PackageVersion: 1.0.2
+PackageVersion: 1.0.3
 PackageLocale: en-US
 Publisher: lwykq
 PublisherUrl: https://github.com/lwykq
@@ -19,6 +19,6 @@ Tags:
 - desktop-assistant
 - penguin
 InstallationNotes: The first time he starts, he downloads Python and the parts he needs into his own folder. That's a few hundred MB and can take a few minutes.
-ReleaseNotesUrl: https://github.com/lwykq/maximus/releases/tag/v1.0.2
+ReleaseNotesUrl: https://github.com/lwykq/maximus/releases/tag/v1.0.3
 ManifestType: defaultLocale
 ManifestVersion: 1.28.0
