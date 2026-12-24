@@ -1,0 +1,66 @@
+# Runs the tests on Windows and Mac, and installs him from the zip like a new user would.
+name: Test
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "pictures/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        part:
+          - tests/test_ears.py tests/test_calls.py tests/test_ring.py tests/test_key.py tests/test_public.py
+          - tests/test_risk.py tests/test_new.py tests/test_guard.py tests/test_asking.py tests/test_fast.py tests/test_aside.py
+          - tests/test_eye_closed.py tests/test_parts.py tests/test_screens.py tests/test_watch.py tests/test_commands.py tests/test_quick.py tests/test_coach.py tests/test_builder.py
+          - tests/test_minecraft.py tests/test_dragon.py tests/test_reflex.py
+          - tests/test_dash.py
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --locked python -m pytest -q -rs ${{ matrix.part }}
+  new-user:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --no-project --python 3.12 tools/pack_public.py out
+      - name: Install on a Mac
+        if: runner.os == 'macOS'
+        run: |
+          cd out && unzip -q Maximus-Mac.zip && cd "Maximus for Mac" && ls -l
+          "./Install on Mac.command"
+      - name: Install on Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          cd out && tar -xf Maximus-Windows.zip && cd "Maximus for Windows" && (echo N) | "Start Maximus.cmd"
+      - name: Is he up?
+        shell: bash
+        run: |
+          for i in $(seq 60); do curl -fs http://127.0.0.1:8427/api/state -o state.json && break; sleep 2; done
+          cat "$HOME/Library/Application Support/Maximus/maximus.log" 2>/dev/null || true
+          grep -q '"overlay": *true' state.json && grep -q '"claude": *false' state.json && echo "He's up and asks for a key."
+      - name: Take a picture
+        if: always()
+        shell: bash
+        run: |
+          sleep 4
+          if [ "$RUNNER_OS" = macOS ]; then screencapture -x picture.png; else powershell -c "Add-Type -A System.Windows.Forms,System.Drawing; \$s=[Windows.Forms.Screen]::PrimaryScreen.Bounds; \$b=New-Object Drawing.Bitmap \$s.Width,\$s.Height; [Drawing.Graphics]::FromImage(\$b).CopyFromScreen(0,0,0,0,\$b.Size); \$b.Save('picture.png')"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: picture-${{ matrix.os }}
+          path: picture.png
+          if-no-files-found: ignore
