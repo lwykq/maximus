@@ -55,8 +55,10 @@ def main() -> int:
     parser.add_argument("--shortcut", action="store_true", help="put an icon on the desktop (Windows)")
     args = parser.parse_args()
     if args.shortcut:
-        from .server import shortcut
+        from .server import shortcut, startup_file
         shortcut()
+        if startup_file().exists():  # he may have moved to another folder
+            shortcut(startup_file())
         return 0
     url = f"http://127.0.0.1:{args.port}"
 
