@@ -1,0 +1,35 @@
+# Installs Maximus with winget, from the entry in installer/winget, and removes him again. Started by hand under Actions.
+name: Winget
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  winget:
+    runs-on: windows-2025  # comes with winget
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is the entry right?
+        run: |
+          winget --version
+          winget settings --enable LocalManifestFiles
+          winget validate --manifest installer/winget --disable-interactivity
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Install
+        run: |
+          winget install --manifest installer/winget --silent --disable-interactivity --accept-package-agreements --accept-source-agreements
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" | Where-Object DisplayName -eq Maximus | Format-List PSChildName, DisplayName, DisplayVersion, Publisher
+          if (-not (Test-Path "$env:LOCALAPPDATA\Programs\Maximus\Start Maximus.cmd")) { "He isn't there"; exit 1 }
+          winget list --name Maximus --disable-interactivity --accept-source-agreements
+      - name: Remove
+        run: |
+          winget uninstall --manifest installer/winget --silent --disable-interactivity --accept-source-agreements
+          if ($LASTEXITCODE) { exit 1 }
+          Start-Sleep 5
+          if (Test-Path "$env:LOCALAPPDATA\Programs\Maximus\Start Maximus.cmd") { "He's still there"; exit 1 }
+          "gone"
