@@ -14,7 +14,11 @@
 
 ![Maximus with a finished task](pictures/hello.png)
 
-<sub>The pictures here are from a demo, so the amount in them isn't real.</sub>
+<sub>The pictures and videos here are from a demo, so the amount in them isn't real.</sub>
+
+See him work (33 seconds, with sound):
+
+https://github.com/user-attachments/assets/6493f1ee-8b43-4734-b82e-a7f702199db2
 
 Maximus stays on top of your other windows. Click him, tell him what you want, and he tries to do it.
 
@@ -23,6 +27,10 @@ He's free, but he thinks with Claude, and for that you need your own API key fro
 This is unofficial. It's powered by Claude, but it's not made by, approved by or connected to Anthropic.
 
 ## Install
+
+Rather watch it? This shows the whole setup on Windows in 45 seconds. The steps are below too.
+
+https://github.com/user-attachments/assets/a8ed8a76-ab23-4dbd-86f9-f87780c681fb
 
 **Windows**
 
