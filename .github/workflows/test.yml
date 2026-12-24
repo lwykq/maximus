@@ -49,14 +49,15 @@ jobs:
           "./Install on Mac.command"
       - name: Install on Windows
         if: runner.os == 'Windows'
-        shell: cmd
-        run: |
-          cd out && tar -xf Maximus-Windows.zip && cd "Maximus for Windows" && "Start Maximus.cmd" < nul
+        shell: powershell
+        run: |  # in a window of its own, like a double-click. The runner closes everything a step started directly
+          C:\Windows\System32\tar.exe -xf out\Maximus-Windows.zip -C out
+          Start-Process "$PWD\out\Maximus for Windows\Start Maximus.cmd"
       - name: Is he up?
         shell: bash
         run: |
-          for i in $(seq 60); do curl -fs http://127.0.0.1:8427/api/state -o state.json && break; sleep 2; done
-          cat "$HOME/Library/Application Support/Maximus/maximus.log" 2>/dev/null || true
+          for i in $(seq 150); do curl -fs http://127.0.0.1:8427/api/state -o state.json && break; sleep 2; done
+          cat "$HOME/Library/Application Support/Maximus/maximus.log" "out/Maximus for Windows/data/maximus.log" 2>/dev/null || true
           grep -q '"overlay": *true' state.json && grep -q '"claude": *false' state.json && echo "He's up and asks for a key."
       - name: Take a picture
         if: always()
