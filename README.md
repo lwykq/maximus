@@ -12,6 +12,8 @@
   <a href="https://github.com/lwykq/maximus/releases/latest/download/Maximus-Mac.zip"><b>Download for Mac</b></a>
 </p>
 
+<p align="center">New versions and other stuff I make: <a href="https://t.me/lwykqs">t.me/lwykqs</a></p>
+
 ![Maximus with a finished task](pictures/hello.png)
 
 <sub>The pictures and videos here are from a demo, so the amount in them isn't real.</sub>
@@ -174,6 +176,10 @@ If something breaks, open an [issue](https://github.com/lwykq/maximus/issues) an
 ## Removing him
 
 Turn off **Start with Windows** in Menu, Settings if you used it, close him and delete his folder and the icon on your desktop. Your chats and settings are in there too, so they go with it. Then delete the key in the Claude Console.
+
+## More from me
+
+[Squadfall](https://github.com/lwykq/squadfall) is my Minecraft mod. You get a lobby with your friends instead of the main menu.
 
 ## Rights
 
