@@ -1,9 +1,9 @@
 ; Makes Maximus-Setup.exe with Inno Setup. GitHub runs this, see .github/workflows/release.yml.
-;   ISCC /DVersion=1.0.2 /DFiles="..\out\Maximus for Windows" installer\maximus.iss
+;   ISCC /DVersion=1.0.3 /DFiles="..\out\Maximus for Windows" installer\maximus.iss
 ; It puts his files in one folder and makes a Start menu entry. It needs no admin rights and changes nothing else.
 
 #ifndef Version
-  #error Say which version it is: /DVersion=1.0.2
+  #error Say which version it is: /DVersion=1.0.3
 #endif
 #ifndef Files
   #define Files "..\out\Maximus for Windows"
@@ -131,7 +131,8 @@ begin
     RemoveIcon(ExpandConstant('{userdesktop}\Maximus.lnk'), Folder);
     RemoveIcon(ExpandConstant('{userstartup}\Maximus.lnk'), Folder);
   end;
-  if (Step = usPostUninstall) and DirExists(Folder + '\data') then
+  { Without anybody there to answer, his chats and settings stay. }
+  if (Step = usPostUninstall) and DirExists(Folder + '\data') and not UninstallSilent then
     if SuppressibleMsgBox('Delete his chats and settings too? Your API key is in there.' + #13#10#13#10 + 'Pick No if you want to install him again later.', mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then
       DelTree(Folder, True, True, True);
 end;
