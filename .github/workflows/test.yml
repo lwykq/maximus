@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:  # only the newest version matters
+  group: test
+  cancel-in-progress: true
 jobs:
   tests:
     strategy:
@@ -34,8 +37,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - run: uv run --no-project --python 3.12 tools/pack_public.py out
+      - name: Pack the downloads
+        shell: bash
+        run: |
+          command -v uv && echo "uv is already here, so this doesn't show what happens without it"
+          python3 tools/pack_public.py out || python tools/pack_public.py out
       - name: Install on a Mac
         if: runner.os == 'macOS'
         run: |
@@ -45,7 +51,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: cmd
         run: |
-          cd out && tar -xf Maximus-Windows.zip && cd "Maximus for Windows" && (echo N) | "Start Maximus.cmd"
+          cd out && tar -xf Maximus-Windows.zip && cd "Maximus for Windows" && "Start Maximus.cmd" < nul
       - name: Is he up?
         shell: bash
         run: |
