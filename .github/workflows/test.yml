@@ -72,3 +72,42 @@ jobs:
           name: picture-${{ matrix.os }}
           path: picture.png
           if-no-files-found: ignore
+  setup:  # the same with Maximus-Setup.exe, and then he has to go away again completely
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/get_uv.py; python tools/pack_public.py out; python tools/make_setup.py out
+      - name: Install quietly, like winget does
+        run: |
+          $p = Start-Process "$PWD\out\Maximus-Setup.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=install.log" -Wait -PassThru
+          "exit $($p.ExitCode)"; if ($p.ExitCode) { Get-Content install.log; exit 1 }
+          $him = "$env:LOCALAPPDATA\Programs\Maximus"
+          Get-ChildItem $him -Force | Select-Object -ExpandProperty Name
+          Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" | Where-Object DisplayName -eq Maximus | Format-List DisplayName, DisplayVersion, Publisher, QuietUninstallString
+          if (Get-Process pythonw -ErrorAction SilentlyContinue) { "He started by himself, he shouldn't"; exit 1 }
+          Start-Process "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Maximus.lnk"
+      - name: Is he up?
+        shell: bash
+        run: |
+          for i in $(seq 150); do curl -fs http://127.0.0.1:8427/api/state -o state.json && break; sleep 2; done
+          grep -q '"overlay": *true' state.json && grep -q '"claude": *false' state.json && echo "He's up and asks for a key."
+      - name: Put the same version over it while he's running
+        run: |
+          $p = Start-Process "$PWD\out\Maximus-Setup.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=again.log" -Wait -PassThru
+          "exit $($p.ExitCode)"; if ($p.ExitCode) { Get-Content again.log; exit 1 }
+          Start-Process "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Maximus.lnk"
+          foreach ($i in 1..60) { try { Invoke-RestMethod http://127.0.0.1:8427/api/ping -TimeoutSec 2; break } catch { Start-Sleep 1 } }
+      - name: Remove him while he's running
+        run: |
+          $him = "$env:LOCALAPPDATA\Programs\Maximus"; $icon = "$([Environment]::GetFolderPath('Desktop'))\Maximus.lnk"
+          "icon on the desktop before: $(Test-Path $icon)"
+          Start-Process "$him\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
+          Start-Sleep 5
+          $left = @(Get-ChildItem $him -Force -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name)
+          "left in his folder: $left"; "icon left: $(Test-Path $icon)"
+          "start menu left: $(Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Maximus.lnk")"
+          if (($left | Where-Object { $_ -ne 'data' }) -or (Test-Path $icon) -or (Get-Process pythonw -ErrorAction SilentlyContinue)) { exit 1 }
