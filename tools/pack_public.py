@@ -2,6 +2,8 @@
 
     python tools/pack_public.py [folder]     the folder is ../publish/maximus if you leave it out
 
+Run tools/get_uv.py first. GitHub does all of this by itself, see .github/workflows/release.yml.
+
 Only files named here go in. A file in maximus/ that isn't named stops the packing, so nothing slips in or gets forgotten.
 README.md is left out for as long as it has a {{gap}} to fill in.
 """
@@ -22,11 +24,11 @@ server speed store tools vault voice widgets""".split()
 WEB = """app.js face.js icon.ico icon.png index.html manifest.json md.js style.css widget.css widget.html widget.js""".split()
 BOTH = [*(f"maximus/{n}.py" for n in CODE), *(f"maximus/web/{n}" for n in WEB), ".python-version", "LICENSE", "pyproject.toml", "uv.lock"]
 PACKAGES = {
-    "Maximus for Windows": ["Start Maximus.cmd", *BOTH],
+    "Maximus for Windows": ["Start Maximus.cmd", "How to start.txt", "uv/uv.exe", "uv/LICENSE-MIT", *BOTH],
     "Maximus for Mac": ["Install on Mac.command", "mac/Info.plist", "mac/maximus", *BOTH],
 }
 RUNNABLE = {"Install on Mac.command", "mac/maximus"}
-PICTURES = (".png", ".ico")
+PICTURES = (".png", ".ico", ".exe")  # nothing to read in these
 
 PRIVATE = {
     "a key or token": r"sk-ant-[\w-]{8}|sk-[A-Za-z0-9]{20}|xai-[A-Za-z0-9]{16}|gh[pousr]_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}|\bAC[0-9a-f]{32}\b|-----BEGIN [A-Z ]*PRIVATE",
@@ -61,7 +63,7 @@ def content(name: str) -> bytes:
     if name.endswith(PICTURES):
         return data
     data = data.replace(b"\r\n", b"\n")  # a Mac can't run Windows line endings
-    return data.replace(b"\n", b"\r\n") if name.endswith(".cmd") else data
+    return data.replace(b"\n", b"\r\n") if name.endswith((".cmd", ".txt")) else data
 
 
 def pack(title: str, names: list[str], readme: Path | None) -> Path:
