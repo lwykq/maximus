@@ -1,0 +1,26 @@
+# Yours: chats, settings, keys and pictures
+data/
+.env
+.env.*
+*.log
+*.db
+*.db-shm
+*.db-wal
+
+# Big models, fetched from their makers (see maximus/models.py)
+voice/
+hearing/
+
+# Made here
+.venv/
+.setting-up
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+iPhone app log.txt
+Maximus.ipa
+xcuserdata/
+.DS_Store
