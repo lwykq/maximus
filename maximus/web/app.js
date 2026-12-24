@@ -235,13 +235,22 @@ function keyField(first) {
   return [h("div", { class: "field" }, box, go, st.keys.claude_key && h("button", { class: "btn danger", onclick: async () => { st.keys = await api("keys/claude_key", { value: "" }); await reload(); drawPanel(); } }, "Remove")), said];
 }
 const awake = () => st.claude || set.model === "grok";
+const SAFE = () => [["Big things:", "I ask before I delete, install or buy something, and before I send something you didn't ask for."],
+  ["Your screen:", "I look when you ask, or when I need it for a task. Watching all the time is off."],
+  ["Mouse, keyboard, microphone:", st.windows ? "Off. You can turn them on in the menu later." : "I can't use them on a Mac."],
+  ["Your chats:", "They're saved on this computer. What I need to answer you goes to Anthropic with your key. lwykq gets nothing."],
+  st.windows && ["Stop:", "Ctrl+Alt+X stops everything right away."],
+  ["Mistakes:", "I can get things wrong, so keep backups of files you care about."]].filter(Boolean);
 function setUp() {
   if (st.remote) return h("div", { class: "hello" }, pic(), h("h1", {}, "Almost there"), h("p", {}, `He needs an API key first. Put it in on ${st.name}, not here.`));
   return h("div", { class: "setup" }, pic(), h("h1", {}, "Ave! I'm Maximus."), lead("I think with Claude, and for that I need your own API key from Anthropic. It takes about three minutes."),
+    h("details", { class: "safe" }, h("summary", {}, icon("check"), h("span", {}, h("b", {}, "I ask before big things. "), "See my rules.")), h("ul", {}, SAFE().map(([b, t]) => h("li", {}, h("b", {}, b + " "), t))),
+      h("div", { class: "row" }, away("https://github.com/lwykq/maximus#read-this-before-you-turn-things-on", "Read all of it"), away("https://github.com/lwykq/maximus#install", "Watch the setup"))),
     h("ol", {}, h("li", {}, h("b", {}, "Make an account and add some credit. "), "$5 is the smallest amount. Claude Max, Ultra and Team plans come with some: claim it on claude.ai under Settings, Billing.", h("div", { class: "row" }, away("https://platform.claude.com/spending/billing", "Open the billing page"))),
       h("li", {}, h("b", {}, "Create a key and copy it. "), "If it asks for a scope, pick a workspace.", h("div", { class: "row" }, away("https://platform.claude.com/keys/api-keys", "Open the keys page"))),
       h("li", {}, h("b", {}, "Paste it here."), keyField(true)),
-      h("li", {}, h("b", {}, "Pick what I may spend. "), "I stop for the day when I get there.", h("div", { class: "row" }, select("day_limit", LIMITS, true)))),
+      h("li", {}, h("b", {}, "Pick what I may spend. "), "I stop for the day when I get there.", h("div", { class: "row" }, select("day_limit", LIMITS, true))),
+      h("li", {}, h("b", {}, "Pick how careful I am. "), "You can change all of this later.", h("div", { class: "row" }, select("mode", [["default", "Ask me before almost everything"], ["smart", "Only ask before big things"]]), select("eye", [["ask", "Look at my screen when it helps"], ["off", "Never look at my screen"]])))),
     h("p", { class: "empty" }, `The key is locked away ${st.windows ? "with your Windows login" : "in your Keychain"} and only goes to Anthropic. They bill you for what I do. Set a limit in the Console too, because mine is my own count.`));
 }
 function hello() {

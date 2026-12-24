@@ -160,3 +160,7 @@ b.good{color:var(--good);font-variant-numeric:tabular-nums}b.bad{color:var(--bad
 .covers { margin: 6px 0 0; font-size: .85em; color: var(--dim); }
 .modes { display: grid; gap: 8px; margin: 8px 0 14px; }
 .modes .opt { width: 100%; margin: 0; }
+.safe{background:var(--tint);border:1px solid var(--line);border-radius:13px;padding:9px 13px;margin:0 0 10px}
+.safe summary{cursor:pointer;display:flex;gap:9px;align-items:center;list-style:none}.safe summary::-webkit-details-marker{display:none}
+.safe summary svg{flex:none;color:var(--deep)}.safe summary::after{content:"+";margin-left:auto;font-weight:700;color:var(--deep)}.safe[open] summary::after{content:"\2013"}
+.safe ul{margin:9px 0 4px;padding:0;list-style:none;display:grid;gap:6px}.safe li{counter-increment:none;background:none;border:0;padding:0}.safe li::before{display:none}.safe .row{margin-top:8px}
