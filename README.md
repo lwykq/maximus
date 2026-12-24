@@ -12,7 +12,7 @@
   <a href="https://github.com/lwykq/maximus/releases/latest/download/Maximus-Mac.zip"><b>Download for Mac</b></a>
 </p>
 
-<p align="center">New versions and other stuff I make: <a href="https://t.me/lwykqs">t.me/lwykqs</a></p>
+<p align="center"><a href="https://t.me/lwykqs">Telegram</a> · <a href="https://www.youtube.com/@lwykq">YouTube</a></p>
 
 ![Maximus with a finished task](pictures/hello.png)
 
@@ -35,7 +35,7 @@ It's an app that can do things on your PC, so it's good to ask that first.
 - Normally he asks before he deletes, installs or buys something. You can also make him ask before almost everything.
 - Your mouse, your keyboard and your microphone are off for him until you turn them on.
 - Everything he needs stays in his own folder. Delete it and he's gone. He doesn't need admin rights.
-- All of his code is on this page, and GitHub builds the downloads from it.
+- All of his code is on this page, and GitHub builds the downloads from it. GitHub also signs a note for each download that says which code it was made from, so nobody can swap the file. [How to check a download](#check-a-download)
 - Microsoft Defender found nothing in the Windows download. Check it yourself: right-click the zip and pick **Scan with Microsoft Defender**.
 
 He can still get things wrong, and what he needs to answer you goes to Anthropic. It's all in [Read this before you turn things on](#read-this-before-you-turn-things-on).
@@ -55,6 +55,8 @@ https://github.com/user-attachments/assets/a8ed8a76-ab23-4dbd-86f9-f87780c681fb
 
 After that there's a Maximus icon on your desktop. Click him to open, drag him to move.
 
+Rather have a normal installer? Get [Maximus-Setup.exe](https://github.com/lwykq/maximus/releases/latest/download/Maximus-Setup.exe). It's the same Maximus, with a Start menu entry, and you can remove him in the Windows settings. Windows shows the blue warning there too.
+
 ### The blue warning
 
 ![Windows protected your PC](pictures/warning.jpg)
@@ -65,7 +67,19 @@ If Windows says it found a **virus** or a **threat**, that's something else. Don
 
 If it says **Smart App Control** blocked him, he can't run on your PC yet. Don't turn it off just for him.
 
-**Mac** (read [this](#the-mac-version) first)
+### Check a download
+
+With the [GitHub CLI](https://cli.github.com) you can see that GitHub made your file from this code:
+
+```
+gh attestation verify Maximus-Windows.zip --repo lwykq/maximus
+```
+
+That proves where the file comes from. It doesn't prove that the code has no mistakes.
+
+### Mac
+
+Read [this](#the-mac-version) first.
 
 1. [Download the zip](https://github.com/lwykq/maximus/releases/latest/download/Maximus-Mac.zip) and open it.
 2. Open **Install on Mac**. If macOS blocks it, go to System Settings, Privacy & Security, and click **Open Anyway**.
@@ -73,7 +87,7 @@ If it says **Smart App Control** blocked him, he can't run on your PC yet. Don't
 
 **What you need:** Windows 11 (that's what I tried him on) or a Mac, about 750 MB of space, and an Anthropic account with an API key. You put in at least $5 of credit there. Claude Max, Ultra and Team plans come with some API credit every month that you can use for this. Free and Pro don't. If he should use websites, you also need Chrome or Edge.
 
-**New version?** Close him, download the new zip and copy everything over the old folder. Your chats and settings stay. On a Mac, just run Install on Mac again.
+**New version?** Close him, download the new zip and copy everything over the old folder. Your chats and settings stay. With the installer or on a Mac, just run the new one.
 
 **Moved his folder?** Double-click Start Maximus once, then his icon works again.
 
