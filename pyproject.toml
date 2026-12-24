@@ -1,6 +1,6 @@
 [project]
 name = "maximus"
-version = "1.0.2"
+version = "1.0.3"
 description = "A little emperor penguin on your screen who does things on your computer"
 requires-python = ">=3.12"
 dependencies = [
