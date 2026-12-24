@@ -1,0 +1,6 @@
+#!/bin/bash
+support="$HOME/Library/Application Support/Maximus"
+export MAXIMUS_DATA="$support/data"
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+cd "$support/code" || exit 1
+exec "$support/venv/bin/python" -m maximus >"$support/maximus.log" 2>&1
