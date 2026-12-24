@@ -6,16 +6,20 @@ permissions:
   contents: read
 jobs:
   winget:
-    runs-on: windows-2025  # comes with winget
+    runs-on: windows-2025
     timeout-minutes: 15
     defaults:
       run:
         shell: pwsh
     steps:
       - uses: actions/checkout@v4
+      - name: Get the newest winget  # the one that comes with it is too old for this kind of entry
+        run: |
+          Install-PSResource Microsoft.WinGet.Client -TrustRepository
+          Repair-WinGetPackageManager -Latest -Force
+          winget --version
       - name: Is the entry right?
         run: |
-          winget --version
           winget settings --enable LocalManifestFiles
           winget validate --manifest installer/winget --disable-interactivity
           if ($LASTEXITCODE) { exit 1 }
