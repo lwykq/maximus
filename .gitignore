@@ -13,6 +13,8 @@ hearing/
 
 # Made here
 .venv/
+.python/
+uv/
 .setting-up
 .setup/
 dist/

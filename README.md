@@ -26,6 +26,18 @@ He's free, but he thinks with Claude, and for that you need your own API key fro
 
 This is unofficial. It's powered by Claude, but it's not made by, approved by or connected to Anthropic.
 
+## Is he safe?
+
+It's an app that can do things on your PC, so it's good to ask that first.
+
+- Normally he asks before he deletes, installs or buys something. You can also make him ask before almost everything.
+- Your mouse, your keyboard and your microphone are off for him until you turn them on.
+- Everything he needs stays in his own folder. Delete it and he's gone. He doesn't need admin rights.
+- All of his code is on this page, and GitHub builds the downloads from it.
+- Microsoft Defender found nothing in the Windows download. Check it yourself: right-click the zip and pick **Scan with Microsoft Defender**.
+
+He can still get things wrong, and what he needs to answer you goes to Anthropic. It's all in [Read this before you turn things on](#read-this-before-you-turn-things-on).
+
 ## Install
 
 Rather watch it? This shows the whole setup on Windows in 45 seconds. The steps are below too.
@@ -35,11 +47,21 @@ https://github.com/user-attachments/assets/a8ed8a76-ab23-4dbd-86f9-f87780c681fb
 **Windows**
 
 1. [Download the zip](https://github.com/lwykq/maximus/releases/latest/download/Maximus-Windows.zip), right-click it and pick **Extract All**. Put the folder somewhere it can stay.
-2. Open the folder and double-click **Start Maximus**. If Windows says it protected your PC, click **More info** and then **Run anyway**. It says that because it doesn't know me.
+2. Open the folder and double-click **Start Maximus**. You'll probably see [a blue warning](#the-blue-warning). Click **More info** and then **Run anyway**.
 3. Wait until the penguin shows up. The first time he gets his parts, that can take a few minutes. You don't have to install anything else.
 4. Click him. He shows you where to get your key and where to paste it. Done.
 
 After that there's a Maximus icon on your desktop. Click him to open, drag him to move.
+
+### The blue warning
+
+![Windows protected your PC](pictures/warning.jpg)
+
+It doesn't mean Windows found a virus. It means Windows doesn't know who made this, and small projects get that a lot. Only click **Run anyway** if you got the zip from this page.
+
+If Windows says it found a **virus** or a **threat**, that's something else. Don't start him, delete the zip and [tell me](https://github.com/lwykq/maximus/issues).
+
+If it says **Smart App Control** blocked him, he can't run on your PC yet. Don't turn it off just for him.
 
 **Mac** (read [this](#the-mac-version) first)
 
@@ -47,9 +69,11 @@ After that there's a Maximus icon on your desktop. Click him to open, drag him t
 2. Open **Install on Mac**. If macOS blocks it, go to System Settings, Privacy & Security, and click **Open Anyway**.
 3. macOS asks for Screen Recording. He needs that to see your screen, so allow it, then quit him and open him again.
 
-**What you need:** Windows 11 (that's what I tried him on) or a Mac, about 700 MB of space, and an Anthropic account with an API key. You put in at least $5 of credit there. Claude Max, Ultra and Team plans come with some API credit every month that you can use for this. Free and Pro don't. If he should use websites, you also need Chrome or Edge.
+**What you need:** Windows 11 (that's what I tried him on) or a Mac, about 750 MB of space, and an Anthropic account with an API key. You put in at least $5 of credit there. Claude Max, Ultra and Team plans come with some API credit every month that you can use for this. Free and Pro don't. If he should use websites, you also need Chrome or Edge.
 
 **New version?** Close him, download the new zip and copy everything over the old folder. Your chats and settings stay. On a Mac, just run Install on Mac again.
+
+**Moved his folder?** Double-click Start Maximus once, then his icon works again.
 
 ## What he can do
 
@@ -149,10 +173,10 @@ If something breaks, open an [issue](https://github.com/lwykq/maximus/issues) an
 
 ## Removing him
 
-Turn off **Start with Windows** in Menu, Settings if you used it, close him and delete his folder. Your chats and settings are in there too, so they go with it. Then delete the key in the Claude Console.
+Turn off **Start with Windows** in Menu, Settings if you used it, close him and delete his folder and the icon on your desktop. Your chats and settings are in there too, so they go with it. Then delete the key in the Claude Console.
 
 ## Rights
 
 Free to download and use, also at school or work, and you can change your own copy. Please don't upload him somewhere else or sell him. The details are in [LICENSE](LICENSE).
 
-The speech models aren't mine. His voice is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). His hearing is [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) by NVIDIA (CC BY 4.0), in the [ONNX version by istupakov](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v2-onnx).
+[uv](https://github.com/astral-sh/uv), the tool that sets him up, is by Astral (MIT). The speech models aren't mine either. His voice is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). His hearing is [Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) by NVIDIA (CC BY 4.0), in the [ONNX version by istupakov](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v2-onnx).

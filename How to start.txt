@@ -1,0 +1,31 @@
+MAXIMUS
+by lwykq
+
+
+HOW TO START HIM
+
+1. If you still see this inside the zip: right-click the zip, pick Extract All, and go on in the new folder.
+2. Double-click "Start Maximus".
+3. If a blue window says "Windows protected your PC": click "More info", then "Run anyway".
+4. Wait until the penguin shows up. The first time that can take a few minutes.
+5. Click him. He shows you the rest.
+
+
+IS THAT BLUE WINDOW BAD?
+
+It doesn't mean Windows found a virus. It means Windows doesn't know who made this. Small projects get it a lot.
+
+Only click "Run anyway" if you got the zip from here:
+https://github.com/lwykq/maximus
+
+Want to check first? Right-click the zip and pick "Scan with Microsoft Defender".
+If it ever says it found a virus, don't start him, delete the zip and tell me on GitHub.
+
+
+HOW TO GET RID OF HIM
+
+Close him, then delete this folder and the icon on your desktop. That's all of him.
+If you turned on "Start with Windows", turn it off in his settings first.
+
+
+What he can see and do: https://github.com/lwykq/maximus
