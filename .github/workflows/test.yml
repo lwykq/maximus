@@ -41,7 +41,8 @@ jobs:
         shell: bash
         run: |
           command -v uv && echo "uv is already here, so this doesn't show what happens without it"
-          python3 tools/pack_public.py out || python tools/pack_public.py out
+          py=$(command -v python3 || command -v python)
+          "$py" tools/get_uv.py && "$py" tools/pack_public.py out
       - name: Install on a Mac
         if: runner.os == 'macOS'
         run: |
