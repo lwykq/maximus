@@ -1,0 +1,7 @@
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+iframe{border:0;width:100%;height:100%;background:transparent;color-scheme:normal;display:block}
+#grip,#close{position:fixed;top:2px;opacity:0;transition:opacity .15s;background:#0f1620cc;color:#fff;border:0;border-radius:7px;height:18px}
+#grip{left:50%;translate:-50%;width:44px;cursor:move;display:grid;place-items:center}
+#grip span{width:22px;height:3px;border-radius:3px;background:#fff9;pointer-events:none}
+#close{right:2px;width:20px;padding:0;font:14px/16px sans-serif;cursor:pointer}
+html:hover #grip,html:hover #close{opacity:1}
