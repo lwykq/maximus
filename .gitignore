@@ -14,6 +14,7 @@ hearing/
 # Made here
 .venv/
 .setting-up
+.setup/
 dist/
 __pycache__/
 *.pyc

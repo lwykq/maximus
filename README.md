@@ -22,6 +22,27 @@ He's free, but he thinks with Claude, and for that you need your own API key fro
 
 This is unofficial. It's powered by Claude, but it's not made by, approved by or connected to Anthropic.
 
+## Install
+
+**Windows**
+
+1. [Download the zip](https://github.com/lwykq/maximus/releases/latest/download/Maximus-Windows.zip), right-click it and pick **Extract All**. Put the folder somewhere it can stay.
+2. Open the folder and double-click **Start Maximus**. If Windows says it protected your PC, click **More info** and then **Run anyway**. It says that because it doesn't know me.
+3. Wait until the penguin shows up. The first time he gets his parts, that can take a few minutes. You don't have to install anything else.
+4. Click him. He shows you where to get your key and where to paste it. Done.
+
+After that there's a Maximus icon on your desktop. Click him to open, drag him to move.
+
+**Mac** (read [this](#the-mac-version) first)
+
+1. [Download the zip](https://github.com/lwykq/maximus/releases/latest/download/Maximus-Mac.zip) and open it.
+2. Open **Install on Mac**. If macOS blocks it, go to System Settings, Privacy & Security, and click **Open Anyway**.
+3. macOS asks for Screen Recording. He needs that to see your screen, so allow it, then quit him and open him again.
+
+**What you need:** Windows 11 (that's what I tried him on) or a Mac, about 700 MB of space, and an Anthropic account with an API key. You put in at least $5 of credit there. Claude Max, Ultra and Team plans come with some API credit every month that you can use for this. Free and Pro don't. If he should use websites, you also need Chrome or Edge.
+
+**New version?** Close him, download the new zip and copy everything over the old folder. Your chats and settings stay. On a Mac, just run Install on Mac again.
+
 ## What he can do
 
 He works with your files, runs commands, searches the web, opens apps and controls your music. Before he edits or replaces one of your files, he puts the old version aside for 30 days. If he can't, he asks you first. That's in the normal mode. In Ask first and Auto edit he doesn't make copies.
@@ -39,21 +60,6 @@ Some other things:
 - He makes small widgets, like a clock. You can undo each one.
 - Type `/senate` and a question. Three senators argue about it and then the Consul decides.
 - He can try to play Minecraft and Geometry Dash. That's not tested in the real games yet, see below.
-
-## What you need
-
-- A Windows PC. So far he's only been run on Windows 11. There's a Mac version too, but read the part about it first.
-- An Anthropic account with an API key. You put in at least $5 of credit. Claude Max, Ultra and Team plans come with some API credit every month that you can use for this. Free and Pro don't.
-- Chrome or Edge, if he should use websites.
-
-## Install
-
-1. Download the zip and unzip it. Put the folder somewhere it can stay.
-2. Open the folder and double-click **Start Maximus**. Windows may warn you because it doesn't know me.
-3. If you don't have [uv](https://docs.astral.sh/uv/) yet, he asks if he may install it. It's a free tool that gets the right Python and his other parts.
-4. Click the penguin. He shows you where to get your key and where to paste it.
-
-The first start can take a few minutes. After that, click him to open and drag him to move.
 
 ## What he costs
 
@@ -84,8 +90,6 @@ He needs two speech models for it, about 1 GB together. They don't come with the
 ## The Mac version
 
 Nobody has used it on a real Mac yet, so it might not work. He can't use your mouse and keyboard there or listen for his name, and the keys above don't exist.
-
-Unzip the file and open **Install on Mac**. If macOS blocks it, go to System Settings, Privacy & Security, and click Open Anyway. macOS will also ask for Screen Recording, he needs that to see your screen.
 
 ## Read this before you turn things on
 

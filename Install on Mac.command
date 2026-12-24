@@ -5,18 +5,28 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 if [ "$(uname)" != "Darwin" ]; then echo "This installer is for a Mac."; exit 1; fi
-if ! command -v uv >/dev/null; then
-  echo "Maximus needs uv, a small free tool by Astral that gets the right Python for him: https://docs.astral.sh/uv"
-  read -r -p "Install uv now? [y/n] " yes
-  case "$yes" in [yY]*) curl -LsSf https://astral.sh/uv/install.sh | sh ;; esac
-  if ! command -v uv >/dev/null; then echo "Without uv he can't set himself up."; exit 1; fi
-fi
-
 support="$HOME/Library/Application Support/Maximus"
 app="$HOME/Applications/Maximus.app"
 work="$(mktemp -d)"
 trap 'rm -rf "${work:?}"' EXIT
 mkdir -p "$support/code" "$app/Contents/MacOS" "$app/Contents/Resources"
+
+# uv is the free tool by Astral that gets the right Python and his parts. Nobody has to install it, he uses his own copy.
+if ! command -v uv >/dev/null; then
+  echo "Getting uv, the tool that sets him up..."
+  if [ "$(uname -m)" = arm64 ]; then
+    kind=aarch64-apple-darwin sum=9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1
+  else
+    kind=x86_64-apple-darwin sum=07fdb9ee2c47f75a690aa112499a47795d16f4d4c6003e1fb039d129a7f75f45
+  fi
+  if ! curl -fsSL --retry 3 -o "$work/uv.tar.gz" "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-$kind.tar.gz" ||
+     ! echo "$sum  $work/uv.tar.gz" | shasum -a 256 -c - >/dev/null; then
+    echo "That didn't work. Check your internet, then run me again."
+    exit 1
+  fi
+  tar -xzf "$work/uv.tar.gz" -C "$work"
+  export PATH="$work/uv-$kind:$PATH" UV_CACHE_DIR="$support/parts" UV_PYTHON_INSTALL_DIR="$support/python"
+fi
 
 echo "Copying Maximus..."
 rsync -a --delete --exclude __pycache__ maximus pyproject.toml uv.lock .python-version "$support/code/"
@@ -25,6 +35,7 @@ if ! UV_PROJECT_ENVIRONMENT="$support/venv" uv sync --no-dev --locked --project 
   echo "That didn't work. Check your internet, then run me again."
   exit 1
 fi
+rm -rf "${support:?}/parts"
 
 mkdir "$work/icon.iconset"
 for size in 16 32 128 256 512; do
