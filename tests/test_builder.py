@@ -8,7 +8,14 @@ from maximus import minecraft as mc, pc
 from maximus.builder import plan
 from pretend_minecraft import Pretend, flat
 
-pytestmark = pytest.mark.skipif(not mc.from_the_game()[0], reason="Minecraft isn't installed here")
+def installed() -> bool:
+    try:
+        return bool(mc.from_the_game()[0])
+    except mc.Trouble:
+        return False
+
+
+pytestmark = pytest.mark.skipif(not installed(), reason="Minecraft isn't installed here")
 HUT = "1 3 64 3 7 66 7\n0 4 64 4 6 66 6\n0 5 64 3 5 65 3   # the door\n2 3 67 3 7 67 7"
 NAMES = {1: "planks", 2: "oak_log", 9: "dirt"}
 
