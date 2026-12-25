@@ -201,7 +201,9 @@ Turn off **Start with Windows** in Menu, Settings if you used it, close him and 
 
 ## More from me
 
-[Squadfall](https://github.com/lwykq/squadfall) is my Minecraft mod. You get a lobby with your friends instead of the main menu.
+- [Culprit](https://github.com/lwykq/culprit): your PC lags, you press a key, and it tells you who did it.
+- [Whenever](https://github.com/lwykq/whenever): type one sentence, and your PC does it from then on.
+- [Squadfall](https://github.com/lwykq/squadfall): my Minecraft mod. You get a lobby with your friends instead of the main menu.
 
 ## Rights
 
