@@ -7,7 +7,7 @@
 <p align="center">A little emperor penguin who sits on your screen and does stuff on your PC.<br>by lwykq</p>
 
 <p align="center">
-  <a href="https://github.com/lwykq/maximus/releases/latest/download/Maximus-Windows.zip"><b>Download for Windows</b></a>
+  <a href="https://github.com/lwykq/maximus/releases/latest/download/Maximus-Setup.exe"><b>Download for Windows</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/lwykq/maximus/releases/latest/download/Maximus-Mac.zip"><b>Download for Mac</b></a>
 </p>
@@ -24,6 +24,8 @@ https://github.com/user-attachments/assets/6493f1ee-8b43-4734-b82e-a7f702199db2
 
 Maximus stays on top of your other windows. Click him, tell him what you want, and he tries to do it.
 
+If you like him, give him a star at the top of this page. That helps other people find him.
+
 He's free, but he thinks with Claude, and for that you need your own API key from Anthropic. They charge you for what he uses. You pick a daily limit, and it starts at $2.
 
 This is unofficial. It's powered by Claude, but it's not made by, approved by or connected to Anthropic.
@@ -36,17 +38,25 @@ It's an app that can do things on your PC, so it's good to ask that first.
 - Your mouse, your keyboard and your microphone are off for him until you turn them on.
 - Everything he needs stays in his own folder. Delete it and he's gone. He doesn't need admin rights.
 - All of his code is on this page, and GitHub builds the downloads from it. GitHub also signs a note for each download that says which code it was made from, so nobody can swap the file. [How to check a download](#check-a-download)
-- Microsoft Defender found nothing in the Windows download. Check it yourself: right-click the zip and pick **Scan with Microsoft Defender**.
+- Microsoft Defender found nothing in the Windows downloads. Check it yourself: right-click the file and pick **Scan with Microsoft Defender**.
 
 He can still get things wrong, and what he needs to answer you goes to Anthropic. It's all in [Read this before you turn things on](#read-this-before-you-turn-things-on).
 
 ## Install
 
-Rather watch it? This shows the whole setup on Windows in 45 seconds. The steps are below too.
+**Windows**
+
+1. [Download Maximus-Setup.exe](https://github.com/lwykq/maximus/releases/latest/download/Maximus-Setup.exe) and open it. You'll probably see [a blue warning](#the-blue-warning). Click **More info** and then **Run anyway**.
+2. Click through the setup and let it start him. The first time he gets his parts, that can take a few minutes.
+3. When the penguin shows up, click him. He shows you where to get your key and where to paste it. Done.
+
+He's in your Start menu after that, and you can remove him in the Windows settings. He doesn't need admin rights.
+
+**Windows, without installing**
+
+This video shows it in 45 seconds. The steps are below too.
 
 https://github.com/user-attachments/assets/a8ed8a76-ab23-4dbd-86f9-f87780c681fb
-
-**Windows**
 
 1. [Download the zip](https://github.com/lwykq/maximus/releases/latest/download/Maximus-Windows.zip), right-click it and pick **Extract All**. Put the folder somewhere it can stay.
 2. Open the folder and double-click **Start Maximus**. You'll probably see [a blue warning](#the-blue-warning). Click **More info** and then **Run anyway**.
@@ -55,15 +65,13 @@ https://github.com/user-attachments/assets/a8ed8a76-ab23-4dbd-86f9-f87780c681fb
 
 After that there's a Maximus icon on your desktop. Click him to open, drag him to move.
 
-Rather have a normal installer? Get [Maximus-Setup.exe](https://github.com/lwykq/maximus/releases/latest/download/Maximus-Setup.exe). It's the same Maximus, with a Start menu entry, and you can remove him in the Windows settings. Windows shows the blue warning there too.
-
 ### The blue warning
 
 ![Windows protected your PC](pictures/warning.jpg)
 
-It doesn't mean Windows found a virus. It means Windows doesn't know who made this, and small projects get that a lot. Only click **Run anyway** if you got the zip from this page.
+It doesn't mean Windows found a virus. It means Windows doesn't know who made this, and small projects get that a lot. Only click **Run anyway** if you got the file from this page.
 
-If Windows says it found a **virus** or a **threat**, that's something else. Don't start him, delete the zip and [tell me](https://github.com/lwykq/maximus/issues).
+If Windows says it found a **virus** or a **threat**, that's something else. Don't start him, delete the file and [tell me](https://github.com/lwykq/maximus/issues).
 
 If it says **Smart App Control** blocked him, he can't run on your PC yet. Don't turn it off just for him.
 
@@ -72,7 +80,7 @@ If it says **Smart App Control** blocked him, he can't run on your PC yet. Don't
 With the [GitHub CLI](https://cli.github.com) you can see that GitHub made your file from this code:
 
 ```
-gh attestation verify Maximus-Windows.zip --repo lwykq/maximus
+gh attestation verify Maximus-Setup.exe --repo lwykq/maximus
 ```
 
 That proves where the file comes from. It doesn't prove that the code has no mistakes.
